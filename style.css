@@ -75,6 +75,12 @@ body {
   font-size: 40px;
   cursor: pointer;
 }
+.stone-border,
+.paper-border,
+.scissor-border {
+  border-width: 15px;
+}
+
 
 
 .choice i,
@@ -82,86 +88,115 @@ body {
   color: black;
   font-size: 42px;
 }
+.scissor i {
+  transform: rotate(90deg) scaley(-1);
+}
 
 
 .stone {
-  top: 0;
+   bottom: 0;
   left: 50%;
-  transform: translateX(-50%); 
+  transform: translateX(-50%);
   border-color: #0074B6;
 }
 
 .scissor {
-  bottom: 0;
+   top: 0;
   left: 0;
   border-color: #BD00FF;
 }
 
 .paper {
-  bottom: 0;
+   top: 0;
   right: 0;
   border-color: #FFA943;
 }
-.stone-border {
-  border: 16px solid #0074B6;
+
+
+
+
+
+
+.playarea {
+  position: relative;
+  width: 300px;
+  height: 260px;
+  margin: 60px auto;
 }
 
-.paper-border {
-  border: 16px solid #FFA943;
-}
-
-.scissor-border {
-  border: 16px solid #BD00FF;
-}
-
-
-
-
-
-
-.playarea::before,
-.playarea::after {
-  content: "";
+/* triangle lines */
+/* triangle lines */
+.line {
   position: absolute;
-  width: 4px;
-  height: 180px;
   background: black;
-  top: 40px;
-  left: 50%;
-  transform-origin: top;
-}
-
-.playarea::before {
-  transform: translateX(-50%) rotate(35deg);
-}
-
-.playarea::after {
-  transform: translateX(-50%) rotate(-35deg);
-}
-
-.bottomarea {
-  position: absolute;
-  width: 200px;
-  height: 4px;
-  background: black;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
+  height: 8px;
   z-index: 1;
 }
 
+/* top horizontal line */
+.line1 {
+  width: 170px;
+  top: 55px;
+  left: 65px;
+}
 
+/* left diagonal line */
+.line2 {
+  width: 200px;
+  top: 70px;
+  left: 35px;
+  transform: rotate(60deg);
+  transform-origin: left center;
+}
 
-.result-screen {
-  text-align: center;
+/* right diagonal line */
+.line3 {
+  width: 200px;
+  top: 70px;
+  right: 35px;
+  transform: rotate(-60deg);
+  transform-origin: right center;
 }
 
 .resultscreen {
   display: flex;
   justify-content: center;
-  gap: 100px;
-  margin: 60px 0;
+  align-items: center;
+  gap: 80px;
+  margin-top: 60px;
 }
+.rotate-scissor {
+  transform:  rotate(90deg) scaley(-1);
+}
+
+
+.player {
+  text-align: center;
+}
+
+.result-center {
+  text-align: center;
+}
+
+.against-text {
+  margin: 5px 0 15px;
+  font-size: 14px;
+}
+
+.playagainbutton {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 6px;
+  background: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+
+
+
+
 
 .player p {
   margin-bottom: 15px;
@@ -179,16 +214,25 @@ body {
   align-items: center;
   justify-content: center;
   position: relative;
-  border-color: #7c7ef1;  
+}
+.choice-circle.stone-border {
+  border-color: #0074B6;
+}
+
+.choice-circle.paper-border {
+  border-color: #FFA943;
+}
+
+.choice-circle.scissor-border {
+  border-color: #BD00FF;
 }
 
 
 
+
 .winner {
+  position: relative;
   animation: pulseGlow 1.5s infinite;
-  box-shadow:
-    0 0 0 25px rgba(21, 59, 37, 0.25),
-    0 0 0 45px rgba(32, 77, 49, 0.15);
 }
 
 .winner::before,
@@ -202,27 +246,21 @@ body {
 .winner::before {
   width: 170px;
   height: 170px;
-  background: rgba(46, 154, 56, 0.8);
+  background: rgba(12, 41, 15, 0.7);
   animation: pulse1 1.5s infinite ease-out;
 }
 
 .winner::after {
   width: 210px;
   height: 210px;
-  background: rgba(41, 141, 51, 0.4);
+  background: rgba(19, 51, 22, 0.4);
   animation: pulse2 1.5s infinite ease-out;
 }
 
 
 
-.playagainbutton {
-  padding: 12px 28px;
-  font-size: 16px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  margin: 10px;
-}
+
+
 
 
 .rulesbutton {
@@ -254,9 +292,9 @@ body {
   right: 130px; 
   padding: 12px 20px;
   font-size: 16px;
-  border: none;
+  border: 2px solid #ffffff;
   border-radius: 8px;
-  background-color: #2ecc71;
+  background-color: transparent;
   color: white;
   cursor: pointer;
   z-index: 20;
@@ -291,7 +329,7 @@ body {
   right: 8px;
   width: 26px;
   height: 26px;
-  background: transparent;
+  background: red;
   border: 2px solid white;
   color: white;
   border-radius: 50%;
@@ -335,10 +373,10 @@ body {
 
 
 
-
 .hidden {
   display: none;
 }
+
 
 
 

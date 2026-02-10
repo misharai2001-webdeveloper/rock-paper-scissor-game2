@@ -2,8 +2,7 @@
 let userpoints = parseInt(localStorage.getItem("userpoints")) || 0;
 let pcpoints = parseInt(localStorage.getItem("pcpoints")) || 0;
 
-const choices = ["stone", "paper ", "scissor "];
-
+const choices = ["stone", "paper", "scissor"];
 
 function updatescore() {
   const user1 = document.getElementById("userpoints");
@@ -23,31 +22,32 @@ function updatescore() {
   }
 }
 
-
 document.addEventListener("DOMContentLoaded", updatescore);
-
 
 function play(userChoice) {
   const pcChoice = choices[Math.floor(Math.random() * 3)];
 
-  
+  // switch screens
   document.getElementById("gamepage").classList.add("hidden");
   document.getElementById("resultScreen").classList.remove("hidden");
 
   const userselect = document.getElementById("userselect");
   const pcselect = document.getElementById("pcselect");
 
-  
+  // reset circles
   userselect.className = "choice-circle";
   pcselect.className = "choice-circle";
 
- 
+  // set icons
   userselect.innerHTML = getIcon(userChoice);
   pcselect.innerHTML = getIcon(pcChoice);
 
+  // set borders
+  userselect.classList.add(userChoice + "-border");
+  pcselect.classList.add(pcChoice + "-border");
+
   let resultText = "";
 
-  
   if (userChoice === pcChoice) {
     resultText = "IT'S A TIE";
   } 
@@ -59,6 +59,8 @@ function play(userChoice) {
     resultText = "YOU WIN";
     userselect.classList.add("winner");
     userpoints++;
+
+    // show next button only on win
     document.getElementById("nextbutton").classList.remove("hidden");
   } 
   else {
@@ -67,14 +69,24 @@ function play(userChoice) {
     pcpoints++;
   }
 
-  
   localStorage.setItem("userpoints", userpoints);
   localStorage.setItem("pcpoints", pcpoints);
 
   updatescore();
-  document.getElementById("resultMessage").innerText = resultText;
-}
 
+  // result message
+  document.getElementById("resultMessage").innerText = resultText;
+
+  // AGAINST PC message
+  const againstText = document.getElementById("againstText");
+  if (againstText) {
+    if (resultText === "YOU WIN" || resultText === "YOU LOST") {
+      againstText.innerText = "AGAINST PC";
+    } else {
+      againstText.innerText = "";
+    }
+  }
+}
 
 function playAgain() {
   document.getElementById("resultScreen").classList.add("hidden");
@@ -86,9 +98,13 @@ function playAgain() {
 
 
 function hurray() {
+  document.getElementById("gamepage").classList.add("hidden");
   document.getElementById("resultScreen").classList.add("hidden");
   document.getElementById("hurraypage").classList.remove("hidden");
 }
+
+
+
 
 
 function showrules() {
@@ -99,7 +115,6 @@ function closerules() {
   document.getElementById("rulesBox").classList.add("hidden");
 }
 
-
 function getIcon(choice) {
   if (choice === "stone") {
     return '<i class="fa-solid fa-hand-back-fist"></i>';
@@ -107,6 +122,5 @@ function getIcon(choice) {
   if (choice === "paper") {
     return '<i class="fa-solid fa-hand"></i>';
   }
-  return '<i class="fa-solid fa-hand-scissors"></i>';
+  return '<i class="fa-solid fa-hand-scissors rotate-scissor"></i>';
 }
-

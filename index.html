@@ -5,15 +5,14 @@
   <title>Rock Paper Scissor</title>
   <link rel="stylesheet" href="style.css">
 
-  
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-
+<!-- ================= GAME PAGE ================= -->
 <div class="gamecontainer" id="gamepage">
 
-  
   <div class="gamename">
     <h1>ROCK<br>PAPER<br>SCISSOR</h1>
 
@@ -29,30 +28,30 @@
     </div>
   </div>
 
-  
   <div class="playarea">
+    <div class="line line1"></div>
+    <div class="line line2"></div>
+    <div class="line line3"></div>
 
-    <div class="choice stone  stone-border" onclick="play('stone')">
+    <div class="choice stone stone-border" onclick="play('stone')">
       <i class="fa-solid fa-hand-back-fist"></i>
     </div>
 
-    <div class="choice paper paper-border " onclick="play('paper')">
+    <div class="choice paper paper-border" onclick="play('paper')">
       <i class="fa-solid fa-hand"></i>
     </div>
 
-    <div class="choice scissor  scissor-border " onclick="play('scissor')">
+    <div class="choice scissor scissor-border" onclick="play('scissor')">
       <i class="fa-solid fa-hand-scissors"></i>
     </div>
 
     <div class="bottomarea"></div>
   </div>
-
 </div>
 
-
+<!-- ================= RESULT SCREEN ================= -->
 <div class="result-screen hidden" id="resultScreen">
 
-  
   <div class="gamename">
     <h1>ROCK<br>PAPER<br>SCISSOR</h1>
 
@@ -68,27 +67,32 @@
     </div>
   </div>
 
-  
   <div class="resultscreen">
+
+    <!-- User -->
     <div class="player">
       <p>YOU PICKED</p>
-      <div class="choice-circle " id="userselect"></div>
+      <div class="choice-circle" id="userselect"></div>
     </div>
- 
+
+    <!-- Center Result -->
+    <div class="result-center">
+      <h2 id="resultMessage"></h2>
+      <p id="againstText" class="against-text"></p>
+      <button class="playagainbutton" onclick="playAgain()">PLAY AGAIN</button>
+      <button id="nextbutton" class="next-btn hidden" onclick="hurray()">NEXT</button>
+    </div>
+
+    <!-- PC -->
     <div class="player">
       <p>PC PICKED</p>
-      <div class="choice-circle " id="pcselect"></div>
+      <div class="choice-circle" id="pcselect"></div>
     </div>
+
   </div>
+</div>  <!-- IMPORTANT: resultScreen closed here -->
 
-  <h2 id="resultMessage"></h2>
-
-  <button class="playagainbutton" onclick="playAgain()">PLAY AGAIN</button>
-  <button id="nextbutton" class="next-btn hidden" onclick="hurray()">NEXT</button>
-</div>
-
-
-
+<!-- ================= HURRAY PAGE ================= -->
 <div class="hurray hidden" id="hurraypage">
   <div class="stars">
     <span>✨</span>
@@ -101,10 +105,8 @@
   <button onclick="playAgain()">PLAY AGAIN</button>
 </div>
 
-
-
+<!-- ================= RULES ================= -->
 <button class="rulesbutton" onclick="showrules()">RULES</button>
-
 
 <div class="rules-box hidden" id="rulesBox">
   <button class="closerulebutton" onclick="closerules()">X</button>
@@ -115,7 +117,6 @@
     <li>Paper beats Rock</li>
   </ul>
 </div>
-
 
 <script src="script.js"></script>
 
